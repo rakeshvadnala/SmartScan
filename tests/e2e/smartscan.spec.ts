@@ -6,11 +6,11 @@ import { addPhotos, exportAndRender, labels, openTab, photo, thumbs } from './he
 test.beforeEach(async ({ page, baseURL }) => {
   // Any request to another origin would break the promise that photos stay on the device.
   page.on('request', (r) => {
-    if (!/^(blob|data):/.test(r.url())) expect(new URL(r.url()).origin).toBe(baseURL);
+    if (!/^(blob|data):/.test(r.url())) expect(new URL(r.url()).origin).toBe(new URL(baseURL!).origin);
   });
   page.on('pageerror', (e) => { throw e; });
   page.on('dialog', (d) => void d.accept());
-  await page.goto('/');
+  await page.goto('./');
 });
 
 test('scans, reorders, removes and exports a correct PDF', async ({ page }) => {

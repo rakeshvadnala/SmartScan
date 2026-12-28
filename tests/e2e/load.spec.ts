@@ -6,7 +6,7 @@ import { addPhotos, exportAndRender, labels, openTab, photo, thumbs } from './he
 
 test('handles 50 pages in order', async ({ page }) => {
   test.setTimeout(300_000);
-  await page.goto('/');
+  await page.goto('./');
   const names = ['receipt', 'dark-background', 'rotated', 'low-resolution', 'large-invoice'];
   const order = Array.from({ length: 50 }, (_, i) => names[i % 5]!);
   await addPhotos(page, order.map((n, i) => ({ name: `${i}-${n}.jpg`, mimeType: 'image/jpeg', buffer: readFileSync(photo(n)) })));
@@ -23,7 +23,7 @@ test('handles a 48 megapixel photo', async ({ page }) => {
   const small = await loadImage(photo('angled-invoice'));
   const c = createCanvas(6000, 8000);
   c.getContext('2d').drawImage(small, 0, 0, 6000, 8000);
-  await page.goto('/');
+  await page.goto('./');
   await addPhotos(page, { name: 'big.jpg', mimeType: 'image/jpeg', buffer: c.toBuffer('image/jpeg', 85) });
   await expect(thumbs(page).getByText('Page detected')).toBeVisible({ timeout: 60_000 });
   await openTab(page, 'Export');
