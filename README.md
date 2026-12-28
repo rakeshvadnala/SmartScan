@@ -2,7 +2,7 @@
 
 Turns phone photos of documents into straight, clean, multi-page PDFs. Everything runs in the browser: photos are never uploaded, and after the first visit the app also works offline.
 
-**Use it: https://rakeshvadnala.in/SmartScan/**
+**Use it: https://rakeshvadnala.in/smartscan/**
 
 ## Run it
 
@@ -53,7 +53,7 @@ npm run benchmark -- tune       # 180 photos used while tuning
 npm run benchmark               # 270 held-out photos, never used for tuning
 ```
 
-Set `BROWSER_CHANNEL=chrome` for Chrome, or `SITE_URL=https://rakeshvadnala.in/SmartScan/` to test the live site (add `--workers=1` if a slow computer causes timeouts). For Firefox or Safari's engine, run `npx playwright install firefox webkit`, then set `BROWSER=firefox` or `BROWSER=webkit`.
+Set `BROWSER_CHANNEL=chrome` for Chrome, or `SITE_URL=https://rakeshvadnala.in/smartscan/` to test the live site (add `--workers=1` if a slow computer causes timeouts). For Firefox or Safari's engine, run `npx playwright install firefox webkit`, then set `BROWSER=firefox` or `BROWSER=webkit`.
 
 Held-out result: 98.7% of clearly visible documents were found and accepted without help (target 95%). 2 of 270 photos were accepted with a wrong outline (target 0): one page with a printed frame, one white page on a white counter. Both had full confidence, so the confidence figure does not flag every mistake. All 45 photos with no complete document were held for review. The set was run twice, before and after a speed change that altered results slightly. The first run gave 98.0%, with the same 2 mistakes.
 
