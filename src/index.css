@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-navy: #12264a;
+  --color-ink: #24365a;
+  --color-muted: #566787;
+  --color-blue: #1c5fd9;
+  --color-blue-dark: #164cb0;
+  --color-sky: #e6effd;
+  --color-table: #edf1f7;
+  --color-line: #cdd7e6;
+  --color-ok: #15703f;
+  --color-warn: #8a4b00;
+  --color-warn-bg: #fff3dc;
+  --color-bad: #a8222c;
+  --color-bad-bg: #fdeced;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-table text-ink antialiased; }
+  h1, h2, h3 { @apply text-navy font-semibold; font-stretch: 112%; text-wrap: balance; }
+  button, label[role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-line bg-white px-3.5 text-sm font-medium text-navy hover:border-blue disabled:opacity-45 disabled:hover:border-line; }
+  .btn-primary { @apply border-blue bg-blue text-white hover:border-blue-dark hover:bg-blue-dark; }
+  .field { @apply min-h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-navy; }
+}
+
+/* The drop area is a page seen at an angle. It straightens while files are held over it. */
+.sheet { transform: perspective(1100px) rotateX(16deg) rotateY(-9deg) rotateZ(2.5deg); transition: transform 0.35s ease-out; }
+.sheet[data-over='true'], .sheet:focus-within { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+}
+dialog::backdrop { background: rgb(18 38 74 / 0.55); }
